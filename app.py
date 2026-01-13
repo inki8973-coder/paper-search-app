@@ -89,7 +89,7 @@ def fetch_single_journal(journal_name, keywords, days_ago):
     params = {
         "filter": filter_param,
         "sort": "publication_date:desc",
-        "per_page": 10,  # 최대 10개 제한
+        "per_page": 20,  # 최대 10개 제한
         "mailto": "researcher_app@example.com"
     }
 
@@ -218,4 +218,5 @@ st.markdown("---")
 if os.path.exists("saved_papers.csv"):
     with st.expander("📂 내가 저장한 논문 목록 보기"):
         df = pd.read_csv("saved_papers.csv")
+
         st.dataframe(df, use_container_width=True)
