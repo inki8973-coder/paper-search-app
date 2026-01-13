@@ -89,7 +89,7 @@ def fetch_single_journal(journal_name, keywords, days_ago):
     params = {
         "filter": filter_param,
         "sort": "publication_date:desc",
-        "per_page": 20,  # 최대 10개 제한
+        "per_page": 20,  # 최대 20개 제한
         "mailto": "researcher_app@example.com"
     }
 
@@ -144,7 +144,7 @@ if search_btn:
     else:
         keywords_list = [k.strip() for k in user_keywords.split(",") if k.strip()]
         
-        st.markdown(f"##### 🔎 '{keywords_list[0]}...' 관련 최근 {days}일 논문 (저널당 최대 10건)")
+        st.markdown(f"##### 🔎 '{keywords_list[0]}...' 관련 최근 {days}일 논문 (저널당 최대 20건)")
         
         tabs = st.tabs(selected_journals)
         
@@ -220,3 +220,4 @@ if os.path.exists("saved_papers.csv"):
         df = pd.read_csv("saved_papers.csv")
 
         st.dataframe(df, use_container_width=True)
+
